@@ -54,7 +54,7 @@ parameter_types! {
 	pub const HDXAssetId: AssetId = HDX;
 }
 
-impl asset_registry::Trait for Test {
+impl pallet_asset_registry::Trait for Test {
 	type AssetId = AssetId;
 }
 
@@ -79,11 +79,11 @@ impl system::Trait for Test {
 	type MaximumExtrinsicWeight = MaximumBlockWeight;
 	type AvailableBlockRatio = AvailableBlockRatio;
 	type Version = ();
-	type ModuleToIndex = ();
 	type AccountData = ();
 	type OnNewAccount = ();
 	type OnKilledAccount = ();
 	type SystemWeightInfo = ();
+	type PalletInfo = ();
 }
 
 pub type Amount = i128;
@@ -119,6 +119,7 @@ impl Trait for Test {
 	type AssetPairAccountId = AssetPairAccountIdTest;
 	type Currency = Currency;
 	type HDXAssetId = HDXAssetId;
+	type WeightInfo = ();
 }
 pub type AMM = Module<Test>;
 pub type System = system::Module<Test>;
