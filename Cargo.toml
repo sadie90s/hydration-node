@@ -97,12 +97,6 @@ panic = 'unwind'
 
 [workspace]
 members = [
-  # 'pallets/proposal', Update this
-  'node',
-  'pallets/amm',
-  'pallets/asset-registry',
-  'pallets/exchange',
-  'pallets/transaction-multi-payment',
-  'primitives',
+  'node/hydra_dx',
   'runtime',
 ]
