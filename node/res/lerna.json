@@ -11,6 +11,10 @@
         [
             "/dns/telemetry.polkadot.io/tcp/443/x-parity-wss/%2Fsubmit%2F",
             0
+        ],
+        [
+            "/dns/telemetry.hydradx.io/tcp/9000/x-parity-wss/%2Fsubmit%2F",
+            0
         ]
     ],
     "protocolId": "hdx-gen2",
