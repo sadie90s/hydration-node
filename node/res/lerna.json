@@ -24,7 +24,6 @@
         "tokenSymbol": "HDX"
     },
     "consensusEngine": null,
-    "lightSyncState": null,
     "genesis": {
         "raw": {
             "top": {
