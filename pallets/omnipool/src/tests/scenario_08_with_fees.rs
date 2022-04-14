@@ -2,7 +2,7 @@ use super::*;
 
 /// Auto-generated test
 #[test]
-fn complex_scenario_with_fee_works() {
+fn fee_test_buy_sell() {
 	ExtBuilder::default()
 		.with_endowed_accounts(vec![
 			(Omnipool::protocol_account(), 0, 100000000000000000),
@@ -76,26 +76,25 @@ fn complex_scenario_with_fee_works() {
 
 			assert_ok!(Omnipool::remove_liquidity(Origin::signed(LP3), 3, 200000000000000));
 
-			assert_ok!(Omnipool::sell(
-				Origin::signed(LP3),
-				1,
-				200,
-				20000000000000,
-				10000000000000
-			));
-
 			check_balance_approx!(Omnipool::protocol_account(), 0, 100000000000000000u128, 10);
 			check_balance_approx!(Omnipool::protocol_account(), 2, 2000000000000000u128, 10);
-			check_balance_approx!(Omnipool::protocol_account(), 1, 14202286858172183u128, 10);
+			//	check_balance_approx!(Omnipool::protocol_account(), 1, 14182282238540066u128, 10);
+			check_balance_approx!(Omnipool::protocol_account(), 1, 14182286858172183u128, 10);
+			//	check_balance_approx!(Omnipool::protocol_account(), 100, 4243052260380447u128, 10);
 			check_balance_approx!(Omnipool::protocol_account(), 100, 4207572842529316u128, 10);
-			check_balance_approx!(Omnipool::protocol_account(), 200, 1660505983521800u128, 10);
+			//	check_balance_approx!(Omnipool::protocol_account(), 200, 4207572842529316u128, 10);
+			check_balance_approx!(Omnipool::protocol_account(), 200, 1671536848660528u128, 10);
 			check_balance_approx!(LP1, 100, 3000000000000000u128, 10);
 			check_balance_approx!(LP1, 200, 3000000000000000u128, 10);
 			check_balance_approx!(LP2, 100, 550000000000000u128, 10);
+			//	check_balance_approx!(LP2, 200, 18014179710851u128, 10);
 			check_balance_approx!(LP2, 200, 18177604879418u128, 10);
+			//	check_balance_approx!(LP3, 100, 206947739619552u128, 10);
 			check_balance_approx!(LP3, 100, 242427157470684u128, 10);
-			check_balance_approx!(LP3, 200, 621316411598782u128, 10);
-			check_balance_approx!(LP3, 1, 22905929725970u128, 10);
+			//	check_balance_approx!(LP3, 200, 610301674511605u128, 10);
+			check_balance_approx!(LP3, 200, 610285546460054u128, 10);
+			//	check_balance_approx!(LP3, 1, 42897803510764u128, 10);
+			check_balance_approx!(LP3, 1, 42905929725970u128, 10);
 
 			check_asset_state!(
 				2,
@@ -112,6 +111,7 @@ fn complex_scenario_with_fee_works() {
 				0,
 				AssetState {
 					reserve: 10000000000000000,
+					//	hub_reserve: 10135523267202732,
 					hub_reserve: 10135598981929739,
 					shares: 10000000000000000,
 					protocol_shares: 10000000000000000,
@@ -122,7 +122,9 @@ fn complex_scenario_with_fee_works() {
 			check_asset_state!(
 				100,
 				AssetState {
+					//	reserve: 4243052260380447,
 					reserve: 4207572842529316,
+					//	hub_reserve: 882383663986335,
 					hub_reserve: 1017604072281039,
 					shares: 2400000000000000,
 					protocol_shares: 2000000000000000,
@@ -133,19 +135,25 @@ fn complex_scenario_with_fee_works() {
 			check_asset_state!(
 				200,
 				AssetState {
-					reserve: 1660505983521800,
-					hub_reserve: 2727588715617114,
+					//	reserve: 1671684145777543,
+					reserve: 1671536848660528,
+					//	hub_reserve: 2707273110861763,
+					hub_reserve: 2707588715617114,
+					//	shares: 2006364027707802,
 					shares: 2006381428281194,
 					protocol_shares: 2000000000000000,
+					//	tvl: 5026097255118374
 					tvl: 5415177431234228
 				}
 			);
 
 			check_state!(
-				14202286858172183,
-				32535177431234228,
+				//14046758971337332,
+				14182286858172183, // hub liquidity
+				//	32146097255118372, // tvl
+				32535177431234228, // tvl
 				SimpleImbalance {
-					value: 37868015292064,
+					value: 0,
 					negative: true
 				}
 			);
