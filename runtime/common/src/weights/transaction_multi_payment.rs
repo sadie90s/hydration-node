@@ -50,21 +50,21 @@ pub struct HydraWeight<T>(PhantomData<T>);
 
 impl<T: frame_system::Config> WeightInfo for HydraWeight<T> {
 	fn add_currency() -> Weight {
-		(14_406_000 as Weight)
+		(13_933_000 as Weight)
 			.saturating_add(T::DbWeight::get().reads(1 as Weight))
 			.saturating_add(T::DbWeight::get().writes(1 as Weight))
 	}
 	fn remove_currency() -> Weight {
-		(15_014_000 as Weight)
+		(14_837_000 as Weight)
 			.saturating_add(T::DbWeight::get().reads(1 as Weight))
 			.saturating_add(T::DbWeight::get().writes(1 as Weight))
 	}
 	fn set_currency() -> Weight {
-		(78_509_000 as Weight)
+		(77_799_000 as Weight)
 			.saturating_add(T::DbWeight::get().reads(8 as Weight))
 			.saturating_add(T::DbWeight::get().writes(4 as Weight))
 	}
 	fn get_spot_price() -> Weight {
-		(268_000 as Weight)
+		(259_000 as Weight)
 	}
 }
