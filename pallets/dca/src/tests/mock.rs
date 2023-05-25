@@ -141,7 +141,7 @@ parameter_types! {
 }
 
 impl pallet_ema_oracle::Config for Test {
-	type Event = Event;
+	type RuntimeEvent = RuntimeEvent;
 	type WeightInfo = ();
 	type BlockNumberProvider = MockBlockNumberProvider;
 	type SupportedPeriods = SupportedPeriods;
@@ -165,8 +165,8 @@ impl system::Config for Test {
 	type BaseCallFilter = Everything;
 	type BlockWeights = ();
 	type BlockLength = ();
-	type Origin = Origin;
-	type Call = Call;
+	type RuntimeOrigin = RuntimeOrigin;
+	type RuntimeCall = RuntimeCall;
 	type Index = u64;
 	type BlockNumber = u64;
 	type Hash = H256;
@@ -174,7 +174,7 @@ impl system::Config for Test {
 	type AccountId = u64;
 	type Lookup = IdentityLookup<Self::AccountId>;
 	type Header = Header;
-	type Event = Event;
+	type RuntimeEvent = RuntimeEvent;
 	type BlockHashCount = BlockHashCount;
 	type DbWeight = ();
 	type Version = ();
@@ -197,19 +197,17 @@ parameter_type_with_key! {
 }
 
 impl orml_tokens::Config for Test {
-	type Event = Event;
+	type RuntimeEvent = RuntimeEvent;
 	type Balance = Balance;
 	type Amount = Amount;
 	type CurrencyId = AssetId;
 	type WeightInfo = ();
 	type ExistentialDeposits = ExistentialDeposits;
-	type OnDust = ();
 	type MaxLocks = ();
 	type DustRemovalWhitelist = Nothing;
-	type OnNewTokenAccount = ();
-	type OnKilledTokenAccount = ();
 	type ReserveIdentifier = NamedReserveIdentifier;
 	type MaxReserves = MaxReserves;
+	type CurrencyHooks = ();
 }
 
 parameter_types! {
@@ -236,7 +234,7 @@ parameter_types! {
 }
 
 impl pallet_omnipool::Config for Test {
-	type Event = Event;
+	type RuntimeEvent = RuntimeEvent;
 	type AssetId = AssetId;
 	type PositionItemId = u32;
 	type Currency = Currencies;
@@ -321,7 +319,7 @@ impl WeightToFeePolynomial for WeightToFee {
 impl pallet_balances::Config for Test {
 	type MaxLocks = ();
 	type Balance = Balance;
-	type Event = Event;
+	type RuntimeEvent = RuntimeEvent;
 	type DustRemoval = ();
 	type ExistentialDeposit = ExistentialDeposit;
 	type AccountStore = frame_system::Pallet<Test>;
@@ -331,7 +329,7 @@ impl pallet_balances::Config for Test {
 }
 
 impl pallet_currencies::Config for Test {
-	type Event = Event;
+	type RuntimeEvent = RuntimeEvent;
 	type MultiCurrency = Tokens;
 	type NativeCurrency = BasicCurrencyAdapter<Test, Balances, Amount, u32>;
 	type GetNativeCurrencyId = NativeCurrencyId;
@@ -347,7 +345,7 @@ parameter_types! {
 type Pools = (OmniPool, XYK);
 
 impl pallet_route_executor::Config for Test {
-	type Event = Event;
+	type RuntimeEvent = RuntimeEvent;
 	type AssetId = AssetId;
 	type Balance = Balance;
 	type MaxNumberOfTrades = MaxNumberOfTrades;
@@ -432,9 +430,9 @@ impl TradeExecution<OriginForRuntime, AccountId, AssetId, Balance> for OmniPool 
 		};
 		let amount_out = OMNIPOOL_SELL_CALCULATION_RESULT;
 
-		Currencies::transfer(Origin::signed(ASSET_PAIR_ACCOUNT), who, asset_out, amount_out)
+		Currencies::transfer(RuntimeOrigin::signed(ASSET_PAIR_ACCOUNT), who, asset_out, amount_out)
 			.map_err(|e| ExecutorError::Error(e))?;
-		Currencies::transfer(Origin::signed(who), ASSET_PAIR_ACCOUNT, asset_in, amount_in)
+		Currencies::transfer(RuntimeOrigin::signed(who), ASSET_PAIR_ACCOUNT, asset_in, amount_in)
 			.map_err(|e| ExecutorError::Error(e))?;
 
 		Ok(())
@@ -478,9 +476,9 @@ impl TradeExecution<OriginForRuntime, AccountId, AssetId, Balance> for OmniPool 
 		};
 		let amount_in = OMNIPOOL_BUY_CALCULATION_RESULT;
 
-		Currencies::transfer(Origin::signed(ASSET_PAIR_ACCOUNT), who, asset_out, amount_out)
+		Currencies::transfer(RuntimeOrigin::signed(ASSET_PAIR_ACCOUNT), who, asset_out, amount_out)
 			.map_err(|e| ExecutorError::Error(e))?;
-		Currencies::transfer(Origin::signed(who), ASSET_PAIR_ACCOUNT, asset_in, amount_in)
+		Currencies::transfer(RuntimeOrigin::signed(who), ASSET_PAIR_ACCOUNT, asset_in, amount_in)
 			.map_err(|e| ExecutorError::Error(e))?;
 
 		Ok(())
@@ -543,9 +541,9 @@ impl TradeExecution<OriginForRuntime, AccountId, AssetId, Balance> for XYK {
 
 		let amount_out = XYK_SELL_CALCULATION_RESULT;
 
-		Currencies::transfer(Origin::signed(ASSET_PAIR_ACCOUNT), ALICE, asset_out, amount_out)
+		Currencies::transfer(RuntimeOrigin::signed(ASSET_PAIR_ACCOUNT), ALICE, asset_out, amount_out)
 			.map_err(|e| ExecutorError::Error(e))?;
-		Currencies::transfer(Origin::signed(ALICE), ASSET_PAIR_ACCOUNT, asset_in, amount_in)
+		Currencies::transfer(RuntimeOrigin::signed(ALICE), ASSET_PAIR_ACCOUNT, asset_in, amount_in)
 			.map_err(|e| ExecutorError::Error(e))?;
 
 		Ok(())
@@ -586,9 +584,9 @@ impl TradeExecution<OriginForRuntime, AccountId, AssetId, Balance> for XYK {
 
 		let amount_in = XYK_BUY_CALCULATION_RESULT;
 
-		Currencies::transfer(Origin::signed(ASSET_PAIR_ACCOUNT), ALICE, asset_out, amount_out)
+		Currencies::transfer(RuntimeOrigin::signed(ASSET_PAIR_ACCOUNT), ALICE, asset_out, amount_out)
 			.map_err(|e| ExecutorError::Error(e))?;
-		Currencies::transfer(Origin::signed(ALICE), ASSET_PAIR_ACCOUNT, asset_in, amount_in)
+		Currencies::transfer(RuntimeOrigin::signed(ALICE), ASSET_PAIR_ACCOUNT, asset_in, amount_in)
 			.map_err(|e| ExecutorError::Error(e))?;
 
 		Ok(())
@@ -606,7 +604,7 @@ impl BlockNumberProvider for BlockNumberProviderMock {
 }
 
 impl pallet_relaychain_info::Config for Test {
-	type Event = Event;
+	type RuntimeEvent = RuntimeEvent;
 	type RelaychainBlockNumberProvider = BlockNumberProviderMock;
 }
 
@@ -644,7 +642,7 @@ parameter_types! {
 }
 
 impl Config for Test {
-	type Event = Event;
+	type RuntimeEvent = RuntimeEvent;
 	type Asset = AssetId;
 	type Currencies = Currencies;
 	type RandomnessProvider = DCA;
@@ -735,26 +733,26 @@ impl<AccountId: From<u64> + Into<u64> + Copy> Mutate<AccountId> for DummyNFT {
 
 pub struct DummyRegistry<T>(sp_std::marker::PhantomData<T>);
 
-impl<T: Config> Registry<T::Asset, Vec<u8>, Balance, DispatchError> for DummyRegistry<T>
+impl<T: Config> Registry<T::AssetId, Vec<u8>, Balance, DispatchError> for DummyRegistry<T>
 where
-	T::Asset: Into<AssetId> + From<u32>,
+	T::AssetId: Into<AssetId> + From<u32>,
 {
-	fn exists(asset_id: T::Asset) -> bool {
+	fn exists(asset_id: T::AssetId) -> bool {
 		let asset = REGISTERED_ASSETS.with(|v| v.borrow().get(&(asset_id.into())).copied());
 		matches!(asset, Some(_))
 	}
 
-	fn retrieve_asset(_name: &Vec<u8>) -> Result<T::Asset, DispatchError> {
-		Ok(T::Asset::default())
+	fn retrieve_asset(_name: &Vec<u8>) -> Result<T::AssetId, DispatchError> {
+		Ok(1.into())
 	}
 
-	fn create_asset(_name: &Vec<u8>, _existential_deposit: Balance) -> Result<T::Asset, DispatchError> {
+	fn create_asset(_name: &Vec<u8>, _existential_deposit: Balance) -> Result<T::AssetId, DispatchError> {
 		let assigned = REGISTERED_ASSETS.with(|v| {
 			let l = v.borrow().len();
 			v.borrow_mut().insert(l as u32, l as u32);
 			l as u32
 		});
-		Ok(T::Asset::from(assigned))
+		Ok(T::AssetId::from(assigned))
 	}
 }
 
@@ -866,10 +864,10 @@ impl ExtBuilder {
 
 		if let Some((stable_price, native_price)) = self.init_pool {
 			r.execute_with(|| {
-				assert_ok!(Omnipool::set_tvl_cap(Origin::root(), u128::MAX));
+				assert_ok!(Omnipool::set_tvl_cap(RuntimeOrigin::root(), u128::MAX));
 
 				assert_ok!(Omnipool::initialize_pool(
-					Origin::root(),
+					RuntimeOrigin::root(),
 					stable_price,
 					native_price,
 					Permill::from_percent(100),
@@ -878,13 +876,13 @@ impl ExtBuilder {
 
 				for (asset_id, price, owner, amount) in self.pool_tokens {
 					assert_ok!(Tokens::transfer(
-						Origin::signed(owner),
+						RuntimeOrigin::signed(owner),
 						Omnipool::protocol_account(),
 						asset_id,
 						amount
 					));
 					assert_ok!(Omnipool::add_token(
-						Origin::root(),
+						RuntimeOrigin::root(),
 						asset_id,
 						price,
 						self.asset_weight_cap,
@@ -904,8 +902,8 @@ pub fn set_invalid_buy_amount(amount: Balance) {
 	});
 }
 
-pub fn expect_events(e: Vec<Event>) {
-	test_utils::expect_events::<Event, Test>(e);
+pub fn expect_events(e: Vec<RuntimeEvent>) {
+	test_utils::expect_events::<RuntimeEvent, Test>(e);
 }
 
 #[macro_export]
