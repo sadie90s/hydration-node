@@ -6,6 +6,8 @@ use sp_std::marker::PhantomData;
 use xcm_executor::traits::AssetExchange;
 pub struct OmniExchanger<T, TempAccount, CurrencyIdConvert>(PhantomData<(T, TempAccount, CurrencyIdConvert)>);
 
+//TODO: remove this as it is replaced to hydradx runtime
+
 impl<T, TempAccount, CurrencyIdConvert> AssetExchange for OmniExchanger<T, TempAccount, CurrencyIdConvert>
 where
 	T: Config,
