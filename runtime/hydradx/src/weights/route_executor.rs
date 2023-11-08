@@ -96,4 +96,11 @@ impl<T: frame_system::Config> WeightInfo for HydraWeight<T> {
 			.saturating_add(T::DbWeight::get().reads((5 as u64).saturating_mul(b as u64)))
 			.saturating_add(T::DbWeight::get().writes((6 as u64).saturating_mul(b as u64)))
 	}
+
+	fn set_route_for_xyk() -> Weight {
+		// Minimum execution time: 232_208 nanoseconds.
+		Weight::from_ref_time(236_859_000 as u64)
+			.saturating_add(T::DbWeight::get().reads(16 as u64))
+			.saturating_add(T::DbWeight::get().writes(1 as u64))
+	}
 }
