@@ -1,5 +1,5 @@
 use crate::pallet::{PositionVotes, Positions, ProcessedVotes};
-use crate::traits::{DemocracyReferendum, VestingDetails};
+use crate::traits::{GetReferendumState, VestingDetails};
 use crate::types::{Action, Balance, Conviction, Vote};
 use crate::{Config, Error, Pallet};
 use frame_support::defensive;
@@ -213,8 +213,8 @@ where
 
 pub struct ReferendumStatus<T>(sp_std::marker::PhantomData<T>);
 
-impl<T: pallet_democracy::Config> DemocracyReferendum for ReferendumStatus<T> {
-	fn is_referendum_finished(index: ReferendumIndex) -> bool {
+impl<T: pallet_democracy::Config> GetReferendumState<pallet_democracy::ReferendumIndex> for ReferendumStatus<T> {
+	fn is_referendum_finished(index: pallet_democracy::ReferendumIndex) -> bool {
 		let maybe_info = pallet_democracy::Pallet::<T>::referendum_info(index);
 		matches!(maybe_info, Some(ReferendumInfo::Finished { .. }))
 	}
