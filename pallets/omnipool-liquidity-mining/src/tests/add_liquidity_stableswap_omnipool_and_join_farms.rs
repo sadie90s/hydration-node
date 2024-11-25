@@ -257,7 +257,7 @@ fn add_liquidity_stableswap_omnipool_and_join_farms_should_work_with_multiple_yi
 					shares_amount: SHARES_FROM_STABLESWAP,
 					position_id: omnipool_position_id,
 				}
-					.into(),
+				.into(),
 				crate::Event::SharesRedeposited {
 					global_farm_id: charlie_g_farm_id,
 					yield_farm_id: charlie_y_farm_id,
@@ -267,7 +267,7 @@ fn add_liquidity_stableswap_omnipool_and_join_farms_should_work_with_multiple_yi
 					shares_amount: SHARES_FROM_STABLESWAP,
 					position_id: omnipool_position_id,
 				}
-					.into(),
+				.into(),
 				crate::Event::SharesRedeposited {
 					global_farm_id: bob_g_farm_id,
 					yield_farm_id: bob_y_farm_id,
@@ -277,7 +277,7 @@ fn add_liquidity_stableswap_omnipool_and_join_farms_should_work_with_multiple_yi
 					shares_amount: SHARES_FROM_STABLESWAP,
 					position_id: omnipool_position_id,
 				}
-					.into(),
+				.into(),
 			]);
 
 			assert_eq!(
@@ -398,12 +398,15 @@ fn add_liquidity_stableswap_omnipool_and_join_farms_should_fail_when_origin_is_n
 			let yield_farms = vec![(gc_g_farm_id, gc_y_farm_id)];
 
 			//Act and assert
-			assert_noop!(OmnipoolMining::add_liquidity_stableswap_omnipool_and_join_farms(
-				RuntimeOrigin::none(),
-				STABLESWAP_POOL_ID,
-				vec![AssetAmount::new(USDT, amount)].try_into().unwrap(),
-				yield_farms.try_into().unwrap(),
-			), BadOrigin);
+			assert_noop!(
+				OmnipoolMining::add_liquidity_stableswap_omnipool_and_join_farms(
+					RuntimeOrigin::none(),
+					STABLESWAP_POOL_ID,
+					vec![AssetAmount::new(USDT, amount)].try_into().unwrap(),
+					yield_farms.try_into().unwrap(),
+				),
+				BadOrigin
+			);
 		});
 }
 
@@ -469,11 +472,14 @@ fn add_liquidity_stableswap_omnipool_and_join_farms_should_fail_when_no_farm_spe
 			let yield_farms = vec![];
 
 			//Act and assert
-			assert_noop!(OmnipoolMining::add_liquidity_stableswap_omnipool_and_join_farms(
-				RuntimeOrigin::signed(LP1),
-				STABLESWAP_POOL_ID,
-				vec![AssetAmount::new(USDT, amount)].try_into().unwrap(),
-				yield_farms.try_into().unwrap(),
-			), Error::<Test>::NoFarmEntriesSpecified);
+			assert_noop!(
+				OmnipoolMining::add_liquidity_stableswap_omnipool_and_join_farms(
+					RuntimeOrigin::signed(LP1),
+					STABLESWAP_POOL_ID,
+					vec![AssetAmount::new(USDT, amount)].try_into().unwrap(),
+					yield_farms.try_into().unwrap(),
+				),
+				Error::<Test>::NoFarmEntriesSpecified
+			);
 		});
 }
