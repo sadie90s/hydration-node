@@ -14,25 +14,22 @@
 // limitations under the License.
 
 use super::*;
-use crate::migrations::scheduler::MigrateSchedulerTo6sBlocks;
 use frame_support::storage::IterableStorageDoubleMap;
-use frame_support::traits::{Currency, OnRuntimeUpgrade};
+use frame_support::traits::OnRuntimeUpgrade;
 use frame_system::pallet_prelude::BlockNumberFor;
 use pallet_conviction_voting::{pallet, Voting};
 use sp_runtime::{traits::BlockNumberProvider, Saturating};
 
-fn calculate_new_block<T: pallet::Config>(
-	current_block: BlockNumberFor<T>,
-	unlock_block: BlockNumberFor<T>,
-) -> BlockNumberFor<T> {
-	let old_spread = unlock_block.saturating_sub(current_block);
-	let new_spread = old_spread.saturating_mul(2u32.into());
-	current_block.saturating_add(new_spread)
-}
-
 pub struct MigrateConvictionVotingTo6sBlocks<T: pallet::Config>(sp_std::marker::PhantomData<T>);
 impl<T: pallet::Config> OnRuntimeUpgrade for MigrateConvictionVotingTo6sBlocks<T> {
 	fn on_runtime_upgrade() -> Weight {
+		let calculate_new_block =
+			|current_block: BlockNumberFor<T>, unlock_block: BlockNumberFor<T>| -> BlockNumberFor<T> {
+				let old_spread = unlock_block.saturating_sub(current_block);
+				let new_spread = old_spread.saturating_mul(2u32.into());
+				current_block.saturating_add(new_spread)
+			};
+
 		let current_block = frame_system::Pallet::<T>::block_number();
 		let mut reads: u64 = 0;
 		let mut writes: u64 = 0;
@@ -48,7 +45,7 @@ impl<T: pallet::Config> OnRuntimeUpgrade for MigrateConvictionVotingTo6sBlocks<T
 					let unlock_block = casting.prior.0;
 
 					if unlock_block > current_block {
-						casting.prior.0 = calculate_new_block::<T>(current_block, unlock_block);
+						casting.prior.0 = calculate_new_block(current_block, unlock_block);
 						write_to_storage = true;
 					};
 				}
@@ -56,7 +53,7 @@ impl<T: pallet::Config> OnRuntimeUpgrade for MigrateConvictionVotingTo6sBlocks<T
 					let unlock_block = delegating.prior.0;
 
 					if unlock_block > current_block {
-						delegating.prior.0 = calculate_new_block::<T>(current_block, unlock_block);
+						delegating.prior.0 = calculate_new_block(current_block, unlock_block);
 						write_to_storage = true;
 					};
 				}
