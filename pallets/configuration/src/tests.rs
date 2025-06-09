@@ -38,7 +38,6 @@ fn is_testnet_false_by_default() {
 #[test]
 fn is_testnet_true_when_set() {
 	ExtBuilder::default().build().execute_with(|| {
-		// Configuration::<Test>::IsTestnet::put(true);
 		IsTestnet::<Test>::put(true);
 		assert_eq!(Configuration::<Test>::is_testnet(), true);
 	});
